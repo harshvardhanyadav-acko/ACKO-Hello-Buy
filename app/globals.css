@@ -1,0 +1,789 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Indic Script Fonts: Noto Sans Devanagari (Hindi) & Noto Sans Kannada ── */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Noto+Sans+Kannada:wght@300;400;500;600;700&display=swap');
+
+/* ── ACKO Font: Euclid Circular B ── */
+/* Loaded via next/font/local in layout.tsx (--font-euclid CSS variable) */
+
+/* ── Base Styles ── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-euclid), 'Euclid Circular B', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-euclid), 'Euclid Circular B', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #0A0A0A;
+    background: #FFFFFF;
+    overflow-x: hidden;
+  }
+
+  button, a, input {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  .counter, .price, .timer {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ── Custom Utilities ── */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gradient-purple {
+    background: var(--app-home-gradient, linear-gradient(135deg, #4E29BB 0%, #2E1773 50%, #18084A 100%));
+  }
+
+  .gradient-purple-light {
+    background: linear-gradient(135deg, #F8F7FD 0%, #ECEBFF 100%);
+  }
+
+  .gradient-celebration {
+    background: linear-gradient(135deg, #149A40 0%, #55B94D 50%, #85E37D 100%);
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #4E29BB, #926FF3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .chat-bubble-bot {
+    border-radius: 4px 16px 16px 16px;
+  }
+
+  .chat-bubble-user {
+    border-radius: 16px 4px 16px 16px;
+  }
+
+  /* Dark purple chat background */
+  .chat-bg-dark {
+    background: var(--app-chat-gradient, linear-gradient(180deg, #1C0B47 0%, #2A1463 40%, #1C0B47 100%));
+  }
+
+  /* Frosted glass card on dark */
+  .glass-dark {
+    background: var(--app-surface, rgba(255, 255, 255, 0.06));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--app-border, rgba(255, 255, 255, 0.1));
+  }
+
+  /* Purple frosted widget area */
+  .widget-glass-dark {
+    background: var(--app-glass-bg, rgba(30, 15, 70, 0.85));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid var(--app-border, rgba(255, 255, 255, 0.1));
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   GLOBAL APP THEME — midnight (purple), dark, light
+   Applied via .app-midnight, .app-dark, .app-light on root
+   ══════════════════════════════════════════════════ */
+
+.app-midnight {
+  --app-bg: #1C0B47;
+  --app-surface: rgba(255,255,255,0.06);
+  --app-surface-2: rgba(255,255,255,0.1);
+  --app-surface-hover: rgba(255,255,255,0.15);
+  --app-text: #FFFFFF;
+  --app-text-muted: rgba(255,255,255,0.6);
+  --app-text-subtle: rgba(255,255,255,0.4);
+  --app-border: rgba(255,255,255,0.1);
+  --app-border-strong: rgba(255,255,255,0.2);
+  --app-shadow: rgba(0,0,0,0.3);
+  --app-glass-bg: rgba(30,15,70,0.85);
+  --app-overlay-bg: rgba(255,255,255,0.08);
+  --app-chat-gradient: linear-gradient(180deg, #1C0B47 0%, #2A1463 40%, #1C0B47 100%);
+  --app-home-gradient: linear-gradient(135deg, #1a0a3e 0%, #3a1d8e 30%, #6C4DE8 60%, #9b7bf7 100%);
+  --app-header-bg: #1C0B47;
+  --app-user-bubble-bg: #FFFFFF;
+  --app-user-bubble-text: #1C0B47;
+  --app-bot-text: rgba(255,255,255,0.9);
+  --app-input-bg: rgba(255,255,255,0.1);
+  --app-input-border: rgba(255,255,255,0.2);
+  --app-input-text: #FFFFFF;
+  --app-input-placeholder: rgba(255,255,255,0.3);
+  --app-progress-gradient: linear-gradient(90deg, #A855F7, #C084FC);
+  --app-logo-variant: white;
+  --app-accent: #7C3AED;
+  --app-plan-card-bg: rgba(255,255,255,0.08);
+  --app-plan-card-border: rgba(168,85,247,0.35);
+  --app-plan-card-shadow: 0 4px 24px rgba(168,85,247,0.12), 0 1px 4px rgba(0,0,0,0.2);
+  --app-badge-bg: rgba(124,58,237,0.25);
+  --app-badge-text: #C4B5FD;
+  --app-badge-border: rgba(168,85,247,0.35);
+  --app-feature-check: #4ADE80;
+  --app-link: #C4B5FD;
+  --app-tab-bg: rgba(255,255,255,0.06);
+  --app-tab-inactive: rgba(255,255,255,0.4);
+  --app-divider: rgba(255,255,255,0.08);
+}
+
+.app-dark {
+  --app-bg: #121214;
+  --app-surface: #1E1E22;
+  --app-surface-2: #2D2D35;
+  --app-surface-hover: #3D3D45;
+  --app-text: #FFFFFF;
+  --app-text-muted: #94A3B8;
+  --app-text-subtle: #64748B;
+  --app-border: rgba(255,255,255,0.05);
+  --app-border-strong: rgba(255,255,255,0.1);
+  --app-shadow: rgba(0,0,0,0.3);
+  --app-glass-bg: rgba(30,30,34,0.92);
+  --app-overlay-bg: rgba(255,255,255,0.08);
+  --app-chat-gradient: linear-gradient(180deg, #121214 0%, #18181B 40%, #121214 100%);
+  --app-home-gradient: linear-gradient(135deg, #0D0D0F 0%, #18181B 30%, #1E1E22 60%, #2D2D35 100%);
+  --app-header-bg: #121214;
+  --app-user-bubble-bg: #FFFFFF;
+  --app-user-bubble-text: #1C0B47;
+  --app-bot-text: #F8FAFC;
+  --app-input-bg: rgba(255,255,255,0.05);
+  --app-input-border: rgba(255,255,255,0.1);
+  --app-input-text: #FFFFFF;
+  --app-input-placeholder: rgba(255,255,255,0.3);
+  --app-progress-gradient: linear-gradient(90deg, #A855F7, #C084FC);
+  --app-logo-variant: white;
+  --app-accent: #7C3AED;
+  --app-plan-card-bg: rgba(255,255,255,0.08);
+  --app-plan-card-border: rgba(168,85,247,0.3);
+  --app-plan-card-shadow: 0 4px 24px rgba(168,85,247,0.1), 0 1px 4px rgba(0,0,0,0.2);
+  --app-badge-bg: rgba(124,58,237,0.2);
+  --app-badge-text: #C4B5FD;
+  --app-badge-border: rgba(168,85,247,0.3);
+  --app-feature-check: #4ADE80;
+  --app-link: #C4B5FD;
+  --app-tab-bg: rgba(255,255,255,0.06);
+  --app-tab-inactive: rgba(255,255,255,0.4);
+  --app-divider: rgba(255,255,255,0.08);
+}
+
+.app-light {
+  --app-bg: #EDE9FA;
+  --app-surface: #FFFFFF;
+  --app-surface-2: #F3F0FC;
+  --app-surface-hover: #E8E3F5;
+  --app-text: #111827;
+  --app-text-muted: #6B7280;
+  --app-text-subtle: #9CA3AF;
+  --app-border: rgba(0,0,0,0.06);
+  --app-border-strong: rgba(0,0,0,0.1);
+  --app-shadow: rgba(0,0,0,0.06);
+  --app-glass-bg: rgba(255,255,255,0.95);
+  --app-overlay-bg: rgba(0,0,0,0.04);
+  --app-chat-gradient: linear-gradient(180deg, #EDE9FA 0%, #E4DEFF 40%, #EDE9FA 100%);
+  --app-home-gradient: #EDE9FA;
+  --app-header-bg: #EDE9FA;
+  --app-user-bubble-bg: linear-gradient(0deg, #5920C5 0%, #7C47E1 100%);
+  --app-user-bubble-text: #FFFFFF;
+  --app-bot-text: #1C0B47;
+  --app-input-bg: rgba(0,0,0,0.03);
+  --app-input-border: rgba(0,0,0,0.1);
+  --app-input-text: #1C0B47;
+  --app-input-placeholder: rgba(0,0,0,0.3);
+  --app-progress-gradient: linear-gradient(90deg, #7C3AED, #A855F7);
+  --app-logo-variant: color;
+  --app-accent: #6D28D9;
+  --app-plan-card-bg: #FFFFFF;
+  --app-plan-card-border: rgba(109,40,217,0.2);
+  --app-plan-card-shadow: 0 4px 24px rgba(109,40,217,0.08), 0 1px 4px rgba(0,0,0,0.06);
+  --app-badge-bg: rgba(109,40,217,0.08);
+  --app-badge-text: #5B21B6;
+  --app-badge-border: rgba(109,40,217,0.2);
+  --app-feature-check: #059669;
+  --app-link: #6D28D9;
+  --app-tab-bg: rgba(0,0,0,0.04);
+  --app-tab-inactive: rgba(0,0,0,0.4);
+  --app-divider: rgba(0,0,0,0.06);
+}
+
+/* Light theme text overrides for Life/Health (matching motor-light approach) */
+.app-light .text-white { color: var(--app-text) !important; }
+.app-light .text-white\/90 { color: var(--app-text) !important; }
+.app-light .text-white\/80 { color: rgba(17,24,39,0.8) !important; }
+.app-light .text-white\/70 { color: rgba(17,24,39,0.7) !important; }
+.app-light .text-white\/60 { color: var(--app-text-muted) !important; }
+.app-light .text-white\/50 { color: var(--app-text-muted) !important; }
+.app-light .text-white\/45 { color: var(--app-text-subtle) !important; }
+.app-light .text-white\/40 { color: var(--app-text-subtle) !important; }
+.app-light .text-white\/30 { color: rgba(0,0,0,0.25) !important; }
+.app-light .text-white\/25 { color: rgba(0,0,0,0.2) !important; }
+.app-light .bg-white\/10 { background-color: var(--app-surface) !important; }
+.app-light .bg-white\/15 { background-color: var(--app-surface-2) !important; }
+.app-light .bg-white\/20 { background-color: var(--app-surface-hover) !important; }
+.app-light .border-white\/10 { border-color: var(--app-border) !important; }
+.app-light .border-white\/15 { border-color: var(--app-border) !important; }
+.app-light .border-white\/20 { border-color: var(--app-border-strong) !important; }
+.app-light .bg-\[\#1C0B47\] { background-color: var(--app-header-bg) !important; }
+.app-light .text-purple-200 { color: #5B21B6 !important; }
+.app-light .text-purple-200\/70 { color: var(--app-text-muted) !important; }
+.app-light .text-purple-200\/80 { color: var(--app-text-muted) !important; }
+.app-light .text-purple-200\/60 { color: var(--app-text-subtle) !important; }
+.app-light .text-purple-300 { color: #6D28D9 !important; }
+.app-light .text-purple-300\/80 { color: rgba(64,64,64,0.9) !important; }
+.app-light .text-purple-300\/60 { color: rgba(51,50,52,0.75) !important; }
+.app-light .text-purple-300\/50 { color: rgba(38,38,38,0.5) !important; }
+.app-light .text-purple-400\/40 { color: rgba(109,40,217,0.55) !important; }
+.app-light .border-\[\#1C0B47\] { border-color: var(--app-header-bg) !important; }
+
+/* Light-mode: fractional alpha backgrounds that vanish on light bg */
+.app-light .bg-white\/\[0\.03\] { background-color: var(--app-surface) !important; }
+.app-light .bg-white\/\[0\.06\] { background-color: var(--app-surface-2) !important; }
+.app-light .bg-white\/5 { background-color: var(--app-surface) !important; }
+
+/* ── Typing animation ── */
+@keyframes typing {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+.animate-typing {
+  animation: typing 1.2s ease-in-out infinite;
+}
+
+/* ── Breathing Orb ── */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(99,77,234,0.3); }
+  50% { transform: scale(1.06); box-shadow: 0 0 40px rgba(99,77,234,0.5); }
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* ── Pulse Ring ── */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ── IDV Range Slider ── */
+.idv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+.idv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #4ade80;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+.idv-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #4ade80;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  border: none;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Hairline Borders ── */
+@media (min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .border-hairline {
+    border-width: 0.5px;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   MOTOR THEME — 3-way: midnight (purple), dark, light
+   ══════════════════════════════════════════════════ */
+
+.motor-midnight,
+.motor-dark,
+.motor-light {
+  font-family: var(--font-euclid), 'Euclid Circular B', system-ui, -apple-system, sans-serif;
+}
+
+.motor-midnight {
+  --motor-bg: #1C0B47;
+  --motor-surface: rgba(255,255,255,0.06);
+  --motor-surface-2: rgba(255,255,255,0.1);
+  --motor-surface-hover: rgba(255,255,255,0.15);
+  --motor-text: #FFFFFF;
+  --motor-text-muted: rgba(255,255,255,0.6);
+  --motor-text-subtle: rgba(255,255,255,0.4);
+  --motor-bot-text: rgba(255,255,255,0.9);
+  --motor-border: rgba(255,255,255,0.1);
+  --motor-border-strong: rgba(255,255,255,0.2);
+  --motor-shadow: rgba(0,0,0,0.3);
+  --motor-icon-filter: brightness(0) invert(1);
+  --motor-icon-opacity: 0.85;
+  --motor-glass-bg: rgba(30,15,70,0.85);
+  --motor-overlay-bg: rgba(255,255,255,0.08);
+  --motor-chat-gradient: linear-gradient(180deg, #1C0B47 0%, #2A1463 40%, #1C0B47 100%);
+  --motor-progress-border: 2px solid #1C0B47;
+  --motor-selected-bg: rgba(168,85,247,0.15);
+  --motor-selected-border: rgba(168,85,247,0.5);
+  --motor-input-bg: rgba(255,255,255,0.1);
+  --motor-input-border: rgba(255,255,255,0.2);
+  --motor-input-text: #FFFFFF;
+  --motor-input-placeholder: rgba(255,255,255,0.3);
+  --motor-user-bubble-bg: #FFFFFF;
+  --motor-user-bubble-text: #1C0B47;
+  --motor-progress-gradient: linear-gradient(90deg, #A855F7, #C084FC);
+  --motor-plan-rec-header-bg: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(168,85,247,0.06));
+  --motor-plan-rec-badge: #C084FC;
+  --motor-plan-rec-check: #34D399;
+  --motor-cta-bg: #7C3AED;
+  --motor-cta-hover: #6D28D9;
+  --motor-cta-text: #FFFFFF;
+}
+
+.motor-dark {
+  --motor-bg: #121214;
+  --motor-surface: #1E1E22;
+  --motor-surface-2: #2D2D35;
+  --motor-surface-hover: #3D3D45;
+  --motor-text: #FFFFFF;
+  --motor-text-muted: #94A3B8;
+  --motor-text-subtle: #64748B;
+  --motor-bot-text: #F8FAFC;
+  --motor-border: rgba(255,255,255,0.05);
+  --motor-border-strong: rgba(255,255,255,0.1);
+  --motor-shadow: rgba(0,0,0,0.3);
+  --motor-icon-filter: brightness(0) invert(1);
+  --motor-icon-opacity: 0.85;
+  --motor-glass-bg: rgba(30,30,34,0.92);
+  --motor-overlay-bg: rgba(255,255,255,0.08);
+  --motor-chat-gradient: linear-gradient(180deg, #121214 0%, #18181B 40%, #121214 100%);
+  --motor-progress-border: 2px solid #121214;
+  --motor-selected-bg: rgba(168,85,247,0.15);
+  --motor-selected-border: rgba(168,85,247,0.5);
+  --motor-input-bg: rgba(255,255,255,0.05);
+  --motor-input-border: rgba(255,255,255,0.1);
+  --motor-input-text: #FFFFFF;
+  --motor-input-placeholder: rgba(255,255,255,0.3);
+  --motor-user-bubble-bg: #FFFFFF;
+  --motor-user-bubble-text: #1C0B47;
+  --motor-progress-gradient: linear-gradient(90deg, #A855F7, #C084FC);
+  --motor-plan-rec-header-bg: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(168,85,247,0.06));
+  --motor-plan-rec-badge: #C084FC;
+  --motor-plan-rec-check: #34D399;
+  --motor-cta-bg: #7C3AED;
+  --motor-cta-hover: #6D28D9;
+  --motor-cta-text: #FFFFFF;
+}
+
+.motor-light {
+  --motor-bg: #F8F7FC;
+  --motor-surface: #FFFFFF;
+  --motor-surface-2: #FFFFFF;
+  --motor-surface-hover: #F3F1FA;
+  --motor-text: #1C0B47;
+  --motor-text-muted: #4B5563;
+  --motor-text-subtle: #6B7280;
+  --motor-bot-text: #1C0B47;
+  --motor-border: rgba(0,0,0,0.08);
+  --motor-border-strong: rgba(0,0,0,0.14);
+  --motor-shadow: rgba(0,0,0,0.08);
+  --motor-icon-filter: brightness(0);
+  --motor-icon-opacity: 0.7;
+  --motor-glass-bg: rgba(255,255,255,0.95);
+  --motor-overlay-bg: rgba(0,0,0,0.04);
+  --motor-chat-gradient: linear-gradient(180deg, #F8F7FC 0%, #F0EEFA 40%, #F8F7FC 100%);
+  --motor-progress-border: 2px solid #F8F7FC;
+  --motor-selected-bg: rgba(168,85,247,0.1);
+  --motor-selected-border: rgba(168,85,247,0.4);
+  --motor-input-bg: rgba(0,0,0,0.03);
+  --motor-input-border: rgba(0,0,0,0.1);
+  --motor-input-text: #1C0B47;
+  --motor-input-placeholder: rgba(0,0,0,0.3);
+  --motor-user-bubble-bg: linear-gradient(0deg, #5920C5 0%, #7C47E1 100%);
+  --motor-user-bubble-text: #FFFFFF;
+  --motor-progress-gradient: linear-gradient(90deg, #7C3AED, #A855F7);
+  --motor-plan-rec-header-bg: linear-gradient(135deg, #EDE9FE 0%, #F3E8FF 50%, #F5F3FF 100%);
+  --motor-plan-rec-badge: #6D28D9;
+  --motor-plan-rec-check: #059669;
+  --motor-cta-bg: #6D28D9;
+  --motor-cta-hover: #5B21B6;
+  --motor-cta-text: #FFFFFF;
+}
+
+/* ══════════════════════════════════════════════════
+   LIGHT THEME — Tailwind utility overrides
+   Remaps hardcoded text-white/X, bg-white/X, border-white/X classes
+   to the correct CSS variable values on light backgrounds.
+   ══════════════════════════════════════════════════ */
+
+/* ── Text colors ── */
+.motor-light .text-white,
+.motor-light .text-white\/90 { color: var(--motor-text) !important; }
+.motor-light .text-white\/80 { color: var(--motor-text) !important; }
+.motor-light .text-white\/70,
+.motor-light .text-white\/60 { color: var(--motor-text-muted) !important; }
+.motor-light .text-white\/50 { color: var(--motor-text-muted) !important; }
+.motor-light .text-white\/40 { color: var(--motor-text-subtle) !important; }
+.motor-light .text-white\/30 { color: var(--motor-text-subtle) !important; }
+.motor-light .text-white\/25 { color: var(--motor-text-subtle) !important; }
+
+.motor-light .placeholder\:text-white\/30::placeholder { color: var(--motor-input-placeholder) !important; }
+
+/* ── Background colors ── */
+.motor-light .bg-white\/3,
+.motor-light .bg-white\/4,
+.motor-light .bg-white\/5 { background-color: var(--motor-surface) !important; }
+.motor-light .bg-white\/6,
+.motor-light .bg-white\/8,
+.motor-light .bg-white\/10 {
+  background-color: var(--motor-surface) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04) !important;
+}
+.motor-light .bg-white\/15,
+.motor-light .bg-white\/20 { background-color: var(--motor-surface-hover) !important; }
+
+/* ── Hover backgrounds ── */
+.motor-light .hover\:bg-white\/6:hover,
+.motor-light .hover\:bg-white\/10:hover,
+.motor-light .hover\:bg-white\/12:hover {
+  background-color: var(--motor-surface-hover) !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.06) !important;
+}
+.motor-light .hover\:bg-white\/15:hover,
+.motor-light .hover\:bg-white\/20:hover { background-color: #E8E3F5 !important; }
+
+/* ── Hover text ── */
+.motor-light .hover\:text-white\/60:hover,
+.motor-light .hover\:text-white\/70:hover { color: var(--motor-text) !important; }
+
+/* ── Border colors ── */
+.motor-light .border-white\/8,
+.motor-light .border-white\/10 { border-color: rgba(0,0,0,0.08) !important; }
+.motor-light .border-white\/15,
+.motor-light .border-white\/20 { border-color: rgba(0,0,0,0.12) !important; }
+.motor-light .border-white\/25 { border-color: rgba(0,0,0,0.15) !important; }
+.motor-light .border-white\/30 { border-color: rgba(0,0,0,0.18) !important; }
+
+.motor-light .hover\:border-white\/20:hover,
+.motor-light .hover\:border-white\/25:hover { border-color: rgba(0,0,0,0.15) !important; }
+.motor-light .hover\:border-white\/30:hover { border-color: rgba(0,0,0,0.2) !important; }
+
+/* ── Divide colors ── */
+.motor-light .divide-white\/10 > :not(:first-child) { border-color: var(--motor-border) !important; }
+
+/* ── Ring colors ── */
+.motor-light .ring-white\/10 { --tw-ring-color: var(--motor-border) !important; }
+
+/* ── SVG icon & logo filter (global) ── */
+.motor-light img[src*="/icons/"],
+.motor-light img[src*="/logos/"] {
+  filter: brightness(0) !important;
+  opacity: 0.7 !important;
+}
+.motor-midnight img[src*="/icons/"],
+.motor-midnight img[src*="/logos/"],
+.motor-dark img[src*="/icons/"],
+.motor-dark img[src*="/logos/"] {
+  filter: brightness(0) invert(1) !important;
+  opacity: 0.85 !important;
+}
+
+/* ── Purple text variants ── */
+.motor-light .text-purple-200 { color: #5B21B6 !important; }
+.motor-light .text-purple-200\/70,
+.motor-light .text-purple-200\/80 { color: var(--motor-text-muted) !important; }
+.motor-light .text-purple-200\/60 { color: var(--motor-text-subtle) !important; }
+.motor-light .text-purple-300 { color: #6D28D9 !important; }
+.motor-light .text-purple-300\/80 { color: rgba(64,64,64,0.9) !important; }
+.motor-light .text-purple-300\/60 { color: rgba(51,50,52,0.75) !important; }
+.motor-light .text-purple-300\/50 { color: rgba(38,38,38,0.5) !important; }
+.motor-light .text-purple-400\/70 { color: rgba(0,0,0,0.7) !important; }
+.motor-light .text-purple-400\/40 { color: rgba(109,40,217,0.55) !important; }
+
+/* ── Hardcoded dark-only backgrounds ── */
+.motor-light .bg-\[\#2a1a5e\],
+.motor-light .bg-\[\#1C0B47\],
+.motor-light .bg-\[\#1C1028\],
+.motor-light .bg-\[\#1E0F46\] {
+  background-color: var(--motor-surface) !important;
+}
+
+/* ── Select element color scheme ── */
+.motor-light select { color-scheme: light !important; }
+
+/* ── Hide dark-mode background orbs on light ── */
+.motor-light .bg-purple-500\/10,
+.motor-light .bg-purple-400\/10 { background-color: transparent !important; }
+
+/* ── NavButton color-variant icon backgrounds → softer tints in light mode ── */
+.motor-light .bg-amber-500\/20 { background-color: rgba(245,158,11,0.12) !important; }
+.motor-light .bg-cyan-500\/20 { background-color: rgba(6,182,212,0.12) !important; }
+.motor-light .bg-pink-500\/20 { background-color: rgba(236,72,153,0.12) !important; }
+.motor-light .bg-emerald-500\/20 { background-color: rgba(16,185,129,0.12) !important; }
+.motor-light .bg-red-500\/20 { background-color: rgba(239,68,68,0.12) !important; }
+.motor-light .bg-orange-500\/20 { background-color: rgba(249,115,22,0.12) !important; }
+.motor-light .bg-violet-500\/20 { background-color: rgba(139,92,246,0.12) !important; }
+.motor-light .bg-green-500\/20 { background-color: rgba(34,197,94,0.12) !important; }
+
+/* ── Purple/colored Tailwind bg buttons always keep white text ── */
+.motor-light [class*="bg-purple-"],
+.motor-light [class*="bg-violet-"],
+.motor-light [class*="bg-green-"],
+.motor-light [class*="bg-red-"],
+.motor-light [class*="bg-blue-"] {
+  color: #FFFFFF !important;
+}
+
+/* ── NavButton icon text → keep brand colors in light mode (after bg-* rule) ── */
+.motor-light .text-amber-300 { color: #D97706 !important; }
+.motor-light .text-cyan-300 { color: #0891B2 !important; }
+.motor-light .text-pink-300 { color: #DB2777 !important; }
+.motor-light .text-emerald-300 { color: #059669 !important; }
+.motor-light .text-red-300 { color: #DC2626 !important; }
+.motor-light .text-orange-300 { color: #EA580C !important; }
+.motor-light .text-violet-300 { color: #7C3AED !important; }
+.motor-light .text-green-300 { color: #16A34A !important; }
+
+/* ── Inline gradient buttons always keep white text ── */
+.motor-light [style*="linear-gradient"],
+.motor-light [style*="linear-gradient"] * {
+  color: #FFFFFF !important;
+}
+
+/* ══════════════════════════════════════════════════
+   AURA THEME — Glassmorphism + Gradient Accents
+   ══════════════════════════════════════════════════ */
+
+.aura-dark,
+.aura-light {
+  font-family: var(--font-euclid), 'Euclid Circular B', system-ui, -apple-system, sans-serif;
+}
+
+.aura-dark {
+  /* motor-* aliases so shared widgets work in both journeys */
+  --motor-text: #FFFFFF;
+  --motor-text-muted: #94A3B8;
+  --motor-text-subtle: #64748B;
+  --motor-surface: #1E1E22;
+  --motor-surface-2: #2D2D35;
+  --motor-border: rgba(255,255,255,0.05);
+  --motor-border-strong: rgba(255,255,255,0.1);
+  --motor-input-bg: rgba(255,255,255,0.05);
+  --motor-input-border: rgba(255,255,255,0.1);
+  --motor-input-text: #FFFFFF;
+  --aura-bg: #121214;
+  --aura-surface: #1E1E22;
+  --aura-surface-2: #2D2D35;
+  --aura-surface-hover: #3D3D45;
+  --aura-text: #FFFFFF;
+  --aura-text-muted: #94A3B8;
+  --aura-text-subtle: #64748B;
+  --aura-bot-text: #F8FAFC;
+  --aura-border: rgba(255,255,255,0.05);
+  --aura-border-strong: rgba(255,255,255,0.1);
+  --aura-shadow: rgba(0,0,0,0.3);
+  --aura-shadow-heavy: rgba(0,0,0,0.4);
+  --aura-icon-filter: brightness(0) invert(1);
+  --aura-icon-opacity: 0.85;
+  --aura-glass-bg: rgba(30, 30, 34, 0.92);
+  --aura-overlay-bg: rgba(255,255,255,0.08);
+  --aura-chat-gradient: linear-gradient(180deg, #121214 0%, #18181B 40%, #121214 100%);
+  --aura-progress-border: 2px solid #121214;
+  --aura-selected-bg: rgba(168,85,247,0.15);
+  --aura-selected-border: rgba(168,85,247,0.5);
+  --aura-input-bg: rgba(255,255,255,0.05);
+  --aura-input-border: rgba(255,255,255,0.1);
+  --aura-input-text: #FFFFFF;
+  --aura-input-placeholder: rgba(255,255,255,0.3);
+  --motor-plan-rec-header-bg: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(168,85,247,0.06));
+  --motor-plan-rec-badge: #C084FC;
+  --motor-plan-rec-check: #34D399;
+  --motor-cta-bg: #7C3AED;
+  --motor-cta-hover: #6D28D9;
+  --motor-cta-text: #FFFFFF;
+}
+
+.aura-light {
+  /* motor-* aliases so shared widgets work in both journeys */
+  --motor-text: #1C0B47;
+  --motor-text-muted: #64748B;
+  --motor-text-subtle: #94A3B8;
+  --motor-surface: #FFFFFF;
+  --motor-surface-2: #F0EEF9;
+  --motor-border: rgba(0,0,0,0.06);
+  --motor-border-strong: rgba(0,0,0,0.1);
+  --motor-input-bg: rgba(0,0,0,0.03);
+  --motor-input-border: rgba(0,0,0,0.1);
+  --motor-input-text: #1C0B47;
+  --aura-bg: #F5F3FF;
+  --aura-surface: #FFFFFF;
+  --aura-surface-2: #F0EEF9;
+  --aura-surface-hover: #E8E5F5;
+  --aura-text: #1C0B47;
+  --aura-text-muted: #64748B;
+  --aura-text-subtle: #94A3B8;
+  --aura-bot-text: #1C0B47;
+  --aura-border: rgba(0,0,0,0.06);
+  --aura-border-strong: rgba(0,0,0,0.1);
+  --aura-shadow: rgba(0,0,0,0.06);
+  --aura-shadow-heavy: rgba(0,0,0,0.08);
+  --aura-icon-filter: brightness(0);
+  --aura-icon-opacity: 0.7;
+  --aura-glass-bg: rgba(255,255,255,0.95);
+  --aura-overlay-bg: rgba(0,0,0,0.04);
+  --aura-chat-gradient: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 40%, #F5F3FF 100%);
+  --aura-progress-border: 2px solid #F5F3FF;
+  --aura-selected-bg: rgba(168,85,247,0.1);
+  --aura-selected-border: rgba(168,85,247,0.4);
+  --aura-input-bg: rgba(0,0,0,0.03);
+  --aura-input-border: rgba(0,0,0,0.1);
+  --aura-input-text: #1C0B47;
+  --aura-input-placeholder: rgba(0,0,0,0.3);
+  --motor-plan-rec-header-bg: linear-gradient(135deg, #EDE9FE 0%, #F3E8FF 50%, #F5F3FF 100%);
+  --motor-plan-rec-badge: #6D28D9;
+  --motor-plan-rec-check: #059669;
+  --motor-cta-bg: #6D28D9;
+  --motor-cta-hover: #5B21B6;
+  --motor-cta-text: #FFFFFF;
+}
+
+/* ── Aura light — same Tailwind utility overrides ── */
+.aura-light .text-white,
+.aura-light .text-white\/90 { color: var(--aura-text) !important; }
+.aura-light .text-white\/80 { color: var(--aura-text) !important; }
+.aura-light .text-white\/70,
+.aura-light .text-white\/60 { color: var(--aura-text-muted) !important; }
+.aura-light .text-white\/50 { color: var(--aura-text-muted) !important; }
+.aura-light .text-white\/40 { color: var(--aura-text-subtle) !important; }
+.aura-light .text-white\/30 { color: var(--aura-text-subtle) !important; }
+.aura-light .text-white\/25 { color: var(--aura-text-subtle) !important; }
+
+.aura-light .placeholder\:text-white\/30::placeholder { color: var(--aura-input-placeholder) !important; }
+
+.aura-light .bg-white\/3,
+.aura-light .bg-white\/4,
+.aura-light .bg-white\/5 { background-color: var(--aura-surface) !important; }
+.aura-light .bg-white\/6,
+.aura-light .bg-white\/8,
+.aura-light .bg-white\/10 { background-color: var(--aura-surface-2) !important; }
+.aura-light .bg-white\/15,
+.aura-light .bg-white\/20 { background-color: var(--aura-surface-hover) !important; }
+
+.aura-light .hover\:bg-white\/10:hover { background-color: var(--aura-surface-hover) !important; }
+.aura-light .hover\:bg-white\/15:hover,
+.aura-light .hover\:bg-white\/20:hover { background-color: #DDD8F0 !important; }
+
+.aura-light .hover\:text-white\/60:hover,
+.aura-light .hover\:text-white\/70:hover { color: var(--aura-text) !important; }
+
+.aura-light .border-white\/8,
+.aura-light .border-white\/10 { border-color: var(--aura-border) !important; }
+.aura-light .border-white\/15,
+.aura-light .border-white\/20 { border-color: var(--aura-border-strong) !important; }
+
+.aura-light img[src*="/icons/"],
+.aura-light img[src*="/logos/"] {
+  filter: brightness(0) !important;
+  opacity: 0.7 !important;
+}
+.aura-dark img[src*="/icons/"],
+.aura-dark img[src*="/logos/"] {
+  filter: brightness(0) invert(1) !important;
+  opacity: 0.85 !important;
+}
+
+.aura-light .bg-\[\#2a1a5e\],
+.aura-light .bg-\[\#1C0B47\],
+.aura-light .bg-\[\#1C1028\] {
+  background-color: var(--aura-surface) !important;
+}
+
+.aura-light select { color-scheme: light !important; }
+
+/* ── Purple/colored Tailwind bg buttons always keep white text ── */
+.aura-light [class*="bg-purple-"],
+.aura-light [class*="bg-violet-"],
+.aura-light [class*="bg-green-"],
+.aura-light [class*="bg-red-"],
+.aura-light [class*="bg-blue-"] {
+  color: #FFFFFF !important;
+}
+
+/* ── Inline gradient buttons always keep white text ── */
+.aura-light [style*="linear-gradient"],
+.aura-light [style*="linear-gradient"] * {
+  color: #FFFFFF !important;
+}
+
+.aura-chat-bg {
+  background: var(--aura-chat-gradient);
+}
+
+.aura-widget-glass {
+  background: var(--aura-glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--aura-border);
+  box-shadow: 0 -4px 40px var(--aura-shadow-heavy);
+}
+
+@keyframes auraPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.aura-pop-in {
+  animation: auraPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
