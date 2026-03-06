@@ -16,6 +16,7 @@ import {
   FrequencySelect,
   ReviewSummary,
   ConsentWidget,
+  HealthSummaryCard,
   PaymentWidget,
   LabScheduleWidget,
   HospitalList,
@@ -96,8 +97,8 @@ export default function ChatContainer() {
       return;
     }
 
-    const msgCount = currentState.conversationHistory.length;
-    const key = `${currentStepId}-${msgCount}`;
+    // Use stepId only as the key — prevents duplicate bot messages when React re-renders (e.g. triple DOB ack)
+    const key = currentStepId;
     if (processedRef.current.has(key)) return;
     processedRef.current.add(key);
 
@@ -183,8 +184,12 @@ export default function ChatContainer() {
       userLabel = tierLabels[response] || response;
     }
 
-    // Trim all messages after this step's user message, then re-route
-    trimAndUpdateFromStep(editingStepId, userLabel);
+    // Preserve full chat history — append an "Updated" user message instead of trimming
+    addMessage({
+      type: 'user',
+      content: `✏️ Updated: ${userLabel}`,
+      stepId: editingStepId,
+    });
 
     // Apply the state update from the new response
     const stateUpdate = step.processResponse(response, currentState);
@@ -194,7 +199,7 @@ export default function ChatContainer() {
     setEditingStepId(null);
     setShowWidget(false);
 
-    // Clear processedRef so new steps can be processed fresh
+    // Clear processedRef so new steps can be processed fresh from this point
     processedRef.current.clear();
 
     // Navigate to the correct next step based on new response
@@ -206,7 +211,7 @@ export default function ChatContainer() {
         currentModule: nextStep?.module || mergedState.currentModule,
       });
     }, 300);
-  }, [editingStepId, resolvedPersona]);
+  }, [editingStepId, resolvedPersona, addMessage]);
 
   // Handle response
   const handleResponse = useCallback((response: any) => {
@@ -328,8 +333,10 @@ export default function ChatContainer() {
         return <FrequencySelect onSelect={handleResponse} />;
       case 'review_summary':
         return <ReviewSummary onConfirm={() => handleResponse('confirmed')} onEditField={(stepId) => handleEditRequest(stepId)} />;
+      case 'health_summary_card':
+        return <HealthSummaryCard onConfirm={() => handleResponse('confirmed')} />;
       case 'consent':
-        return <ConsentWidget onConfirm={() => handleResponse('agreed')} />;
+        return <ConsentWidget onConfirm={() => handleResponse('agreed')} links={script.links} consentText={script.consentText} />;
       case 'dob_collection':
         return <DobCollectionWidget onConfirm={(resp: string) => handleResponse(resp)} />;
       case 'usp_cards':

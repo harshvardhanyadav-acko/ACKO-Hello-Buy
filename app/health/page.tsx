@@ -7,7 +7,6 @@ import { useJourneyStore } from '../../lib/store';
 import { useThemeStore } from '../../lib/themeStore';
 import { loadSnapshot, clearSnapshot } from '../../lib/journeyPersist';
 import { useUserProfileStore } from '../../lib/userProfileStore';
-import LandingPage from '../../components/LandingPage';
 import EntryScreen from '../../components/EntryScreen';
 import Header from '../../components/Header';
 import ChatContainer from '../../components/ChatContainer';
@@ -18,7 +17,7 @@ import AckoLogo from '../../components/AckoLogo';
 import { useT } from '../../lib/translations';
 import type { PostPaymentScenario } from '../../lib/types';
 
-type Screen = 'entry' | 'landing' | 'chat' | 'post_payment' | 'dashboard';
+type Screen = 'entry' | 'chat' | 'post_payment' | 'dashboard';
 
 /* ═══════════════════════════════════════════════════════
    Welcome Overlay — 3s auto-dismiss transition on top of entry
@@ -188,7 +187,7 @@ function HealthJourneyInner() {
 
   const handleEntrySelect = (isExisting: boolean) => {
     updateState({ isExistingAckoUser: isExisting, userName: isExisting ? 'Rahul' : '', currentStepId: 'entry.welcome', currentModule: 'entry' });
-    setScreen('landing');
+    setScreen('chat');
   };
 
   const handleDashboard = () => setScreen('dashboard');
@@ -221,9 +220,6 @@ function HealthJourneyInner() {
       <AnimatePresence mode="wait">
         {screen === 'entry' && (
           <EntryScreen key="entry" onSelect={handleEntrySelect} onJumpToPostPayment={handleJumpToPostPayment} onJumpToCall={handleJumpToCall} onJumpToPostCallScenarios={handleJumpToPostCallScenarios} />
-        )}
-        {screen === 'landing' && (
-          <LandingPage key="landing" isExistingUser={isExistingUser ?? undefined} onGetStarted={() => setScreen('chat')} onChat={() => setScreen('chat')} onCall={() => openExpertPanel('entry')} />
         )}
         {screen === 'post_payment' && (
           <motion.div key="post_payment" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
